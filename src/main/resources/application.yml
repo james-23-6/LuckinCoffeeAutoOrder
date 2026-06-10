@@ -1,0 +1,33 @@
+spring:
+  application:
+    name: luckin-mcp-agent
+  ai:
+    openai:
+      api-key: ${AI_API_KEY}
+      base-url: ${AI_BASE_URL:https://api.openai.com}
+      chat:
+        options:
+          model: ${AI_MODEL:gpt-4.1-mini}
+          temperature: 0.2
+    mcp:
+      client:
+        name: luckin-spring-ai-client
+        version: 1.0.0
+        type: SYNC
+        request-timeout: 60s
+        streamable-http:
+          connections:
+            luckin:
+              url: https://gwmcp.lkcoffee.com
+              endpoint: /order/user/mcp
+
+luckin:
+  mcp:
+    token: ${LUCKIN_MCP_TOKEN}
+
+app:
+  ai:
+    provider: ${AI_PROVIDER:OpenAI 兼容模型}
+
+server:
+  port: ${SERVER_PORT:8080}
